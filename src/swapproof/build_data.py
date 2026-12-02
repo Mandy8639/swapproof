@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from .corpus_data import DOCS, MULTI_DOC_COMBOS, STALE_PAIRS
+from .eval_gen import QUESTIONS
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -34,6 +35,16 @@ def main() -> None:
     (ROOT / "data" / "corpus_hash.txt").write_text(digest + "\n")
     n_facts = sum(len(d["facts"]) for d in DOCS)
     print(f"corpus.json: {len(DOCS)} docs, {n_facts} facts, sha256 {digest[:16]}...")
+    eval_out = ROOT / "data" / "eval_set.json"
+    eval_doc = {
+        "synthetic": True,
+        "note": "All questions, gold answers and scenarios are SYNTHETIC, generated deterministically from the frozen synthetic corpus. The 52 gold_calibrated questions were hand-checked against the corpus (see GOLD_REVIEW.md).",
+        "questions": QUESTIONS,
+    }
+    eval_out.write_text(json.dumps(eval_doc, indent=2, sort_keys=True) + "\n")
+    from collections import Counter
+    counts = Counter(q["class"] for q in QUESTIONS)
+    print(f"eval_set.json: {len(QUESTIONS)} questions, per-class {dict(counts)}")
 
 
 if __name__ == "__main__":
