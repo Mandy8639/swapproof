@@ -1,0 +1,9 @@
+[project]
+name = "swapproof"
+version = "0.1.0"
+description = "Base-model-swap regression harness for a permission-aware RAG assistant. Synthetic data, simulated systems, real deterministic scoring."
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
